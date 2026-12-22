@@ -1,0 +1,6 @@
+{
+  "name": "TakaReward",
+  "description": "দৈনিক অফার, ডাইরেক্ট লিংক টাস্ক, ওয়ালেট এবং পেমেন্ট উইথড্রো সুবিধাসহ আধুনিক রিওয়ার্ড অ্যাপ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

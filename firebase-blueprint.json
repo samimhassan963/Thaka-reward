@@ -1,0 +1,160 @@
+{
+  "entities": {
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Global admin-controlled configuration for ads, Adsterra banner, countdown timer, payments, and app notice.",
+      "type": "object",
+      "properties": {
+        "adsEnabled": { "type": "boolean", "description": "Master switch for all offer/ad tasks." },
+        "adsterraEnabled": { "type": "boolean", "description": "Toggle Adsterra banner ad slots." },
+        "adsterraBannerCode": { "type": "string", "description": "HTML/JS snippet for Adsterra banner slot." },
+        "adsterraDirectLink": { "type": "string", "description": "Primary direct offer URL loaded in ad viewer." },
+        "mandatoryAdSeconds": { "type": "integer", "description": "Mandatory minimum viewing seconds before claiming reward." },
+        "bonusTaskCoins": { "type": "integer", "description": "Admin-configurable default coins per quick ad view." },
+        "globalWithdrawEnabled": { "type": "boolean", "description": "Master switch to allow or pause withdrawals." },
+        "enabledPaymentMethods": { "type": "array", "description": "List of enabled payment method keys." },
+        "coinsPerBdt": { "type": "integer", "description": "Coin to BDT conversion rate." },
+        "minWithdrawCoins": { "type": "integer", "description": "Global minimum withdrawal coins." },
+        "noticeBanner": { "type": "string", "description": "Optional notice text shown on home screen." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last admin update." }
+      },
+      "required": [
+        "adsEnabled",
+        "adsterraEnabled",
+        "adsterraBannerCode",
+        "adsterraDirectLink",
+        "mandatoryAdSeconds",
+        "bonusTaskCoins",
+        "globalWithdrawEnabled",
+        "enabledPaymentMethods",
+        "coinsPerBdt",
+        "minWithdrawCoins",
+        "noticeBanner",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user reward account, balance, daily streak, block flags, and saved payout info.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "coinBalance": { "type": "integer" },
+        "totalEarnedCoins": { "type": "integer" },
+        "totalWithdrawnCoins": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "completedTasksCount": { "type": "integer" },
+        "referralCode": { "type": "string" },
+        "referredCount": { "type": "integer" },
+        "lastCheckInDate": { "type": "string" },
+        "savedMethod": { "type": "string" },
+        "savedAccount": { "type": "string" },
+        "withdrawBlocked": { "type": "boolean" },
+        "accountBlocked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "coinBalance",
+        "totalEarnedCoins",
+        "totalWithdrawnCoins",
+        "streakDays",
+        "completedTasksCount",
+        "referralCode",
+        "referredCount",
+        "withdrawBlocked",
+        "accountBlocked",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RewardTransaction": {
+      "title": "RewardTransaction",
+      "description": "Ledger entry for every reward earned, admin adjustment, refund, or withdrawal requested.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "type": { "type": "string", "enum": ["EARN", "BONUS", "CHECK_IN", "REFERRAL", "WITHDRAW", "ADMIN_ADJUST", "REFUND"] },
+        "coins": { "type": "integer" },
+        "status": { "type": "string", "enum": ["COMPLETED", "PENDING", "PROCESSING", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "type", "coins", "status", "createdAt"]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "Top-level withdrawal request visible to owning user and admin for payout processing.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "method": { "type": "string", "enum": ["bKash", "Nagad", "Rocket", "MobileRecharge", "Binance", "PayPal"] },
+        "accountInfo": { "type": "string" },
+        "accountName": { "type": "string" },
+        "coinsRequested": { "type": "integer" },
+        "amountBdt": { "type": "number" },
+        "amountUsd": { "type": "number" },
+        "status": { "type": "string", "enum": ["PENDING", "PROCESSING", "COMPLETED", "REJECTED"] },
+        "adminNote": { "type": "string" },
+        "referenceCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "method",
+        "accountInfo",
+        "coinsRequested",
+        "amountBdt",
+        "amountUsd",
+        "status",
+        "referenceCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TaskClaimLog": {
+      "title": "TaskClaimLog",
+      "description": "Daily completion record for direct-link and offer tasks.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "taskKey": { "type": "string" },
+        "taskTitle": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "coinsAwarded": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "taskKey", "taskTitle", "dateKey", "coinsAwarded", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Global application settings controlled exclusively by admin."
+    },
+    "/withdrawals/{withdrawalId}": {
+      "schema": { "$ref": "#/entities/WithdrawalRequest" },
+      "description": "Root withdrawal requests collection scoped to userId for owner and open to admin."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user private reward profile, balance, streak, block status, and default payment account."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/RewardTransaction" },
+      "description": "Per-user coin earning, admin adjustment, refund, and withdrawal ledger."
+    },
+    "/users/{userId}/taskLogs/{taskLogId}": {
+      "schema": { "$ref": "#/entities/TaskClaimLog" },
+      "description": "Per-user daily offer task claim logs."
+    }
+  }
+}

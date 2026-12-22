@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">TakaReward</string>
+    <string name="auth_tagline">প্রতিদিনের অফার, ডাইরেক্ট লিংক টাস্ক এবং সহজ উইথড্রো—সব এক ওয়ালেটে</string>
+    <string name="auth_cta_google">Google দিয়ে সাইন ইন করুন</string>
+    <string name="auth_welcome_badge">১০০ কয়েন ওয়েলকাম বোনাস</string>
+    <string name="nav_home">হোম</string>
+    <string name="nav_tasks">টাস্ক</string>
+    <string name="nav_wallet">ওয়ালেট</string>
+    <string name="nav_profile">প্রোফাইল</string>
+    <string name="direct_offer_cta">ডাইরেক্ট অফার ওপেন করুন</string>
+    <string name="copy_link">লিংক কপি</string>
+    <string name="link_copied">ডাইরেক্ট লিংক কপি হয়েছে</string>
+    <string name="browser_open_error">ব্রাউজার খোলা যায়নি, লিংকটি কপি হয়েছে</string>
+    <string name="withdraw_submit_cta">উইথড্রো রিকোয়েস্ট পাঠান</string>
+    <string name="sign_out">সাইন আউট</string>
+</resources>
